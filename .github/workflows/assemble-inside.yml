@@ -1,0 +1,36 @@
+name: Assemble Inside STL for Mag-Cup 4D
+on:
+  push:
+    branches:
+      - release/inside-outside-final-20261111
+    paths:
+      - .github/workflows/assemble-inside.yml
+      - .transfer/MagCup_4D_Inside.stl.gz
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current release branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/inside-outside-final-20261111
+          persist-credentials: true
+      - name: Restore exact final Inside STL
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc ".transfer/MagCup_4D_Inside.stl.gz" > "MagCup 4D_Inside.stl"
+          test "$(wc -c < 'MagCup 4D_Inside.stl')" -eq 3818001
+          head -n 1 "MagCup 4D_Inside.stl" | grep -qx "solid MagCup_4D_Inside"
+          tail -n 1 "MagCup 4D_Inside.stl" | grep -qx "endsolid MagCup_4D_Inside"
+          rm -f ".transfer/MagCup_4D_Inside.stl.gz"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "assets: publish complete final Inside STL"
+          git push origin HEAD:release/inside-outside-final-20261111
