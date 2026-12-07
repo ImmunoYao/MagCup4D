@@ -1,4 +1,4 @@
-solid cup_v4
+solid MagCup_4D_Outside
  facet normal -0.999549 0.030014 0.000000
   outer loop
    vertex -21.1434 -17.4346 0.0000
@@ -196125,4 +196125,4 @@ solid cup_v4
    vertex -12.1100 -20.1500 48.0000
   endloop
  endfacet
-endsolid cup_v4
+endsolid MagCup_4D_Outside
